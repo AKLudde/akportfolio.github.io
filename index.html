@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AK's Editing Services</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Montserrat', sans-serif; }
+  body {
+    background: #0a0a0a;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(90deg, #ff4d6d, #ffb86c);
+    padding: 3rem 1rem;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(255,77,109,0.7);
+  }
+  header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 15px #fff, 0 0 25px #ff4d6d;
+  }
+  header p {
+    font-size: 1.2rem;
+    color: #fff8;
+  }
+
+  nav {
+    margin-top: 1.5rem;
+  }
+  nav a {
+    color: #fff;
+    margin: 0 1.2rem;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    padding: 0.2rem 0;
+  }
+  nav a::after {
+    content: '';
+    display: block;
+    height: 2px;
+    background: #ff4d6d;
+    transition: width 0.3s;
+    width: 0;
+  }
+  nav a:hover::after { width: 100%; }
+
+  /* Sections */
+  section {
+    padding: 5rem 1rem;
+    max-width: 1200px;
+    margin: auto;
+  }
+  section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    text-align: center;
+    color: #ffb86c;
+    text-shadow: 0 0 15px #ffb86c;
+  }
+
+  /* Video Gallery */
+  .videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+  }
+  .video-card {
+    background: #111;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 184, 108, 0.5);
+    transition: transform 0.5s, box-shadow 0.5s;
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  .video-card iframe {
+    width: 100%;
+    height: 200px;
+    display: block;
+  }
+  .video-card h3 {
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #fff;
+  }
+  .video-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(255, 77, 109, 0.8);
+  }
+
+  /* Contact Section */
+  .contact {
+    background: #111;
+    text-align: center;
+    padding: 5rem 1rem;
+  }
+  .contact h2 {
+    margin-bottom: 1.5rem;
+  }
+  .contact p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #fff9;
+  }
+  .contact a {
+    display: inline-block;
+    background: #ff4d6d;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 0 20px #ff4d6d;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .contact a:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #ffb86c;
+  }
+
+  /* Fade-in Animations */
+  .fade-in {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition: opacity 1s ease-out, transform 1s ease-out;
+  }
+
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+
+</style>
+</head>
+<body>
+
+<header style="
+  background: linear-gradient(135deg, #ff4d6d, #ffb86c, #6effb8);
+  padding: 4rem 1rem;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(255, 77, 109, 0.7);
+  position: relative;
+  overflow: hidden;
+">
+  <h1 style="
+    font-size: 3.5rem;
+    color: #fff;
+    text-shadow: 0 0 15px #fff, 0 0 25px #ff4d6d, 0 0 40px #ffb86c;
+    margin-bottom: 0.5rem;
+  ">
+    AK's Editing Services
+  </h1>
+  <p style="
+    font-size: 1.3rem;
+    color: #fff8;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    margin-bottom: 2rem;
+  ">
+    Free Minecraft Server Advertisement
+  </p>
+  <nav>
+    <a href="#videos" style="
+      color: #fff;
+      margin: 0 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: all 0.3s;
+    " onmouseover="this.style.color='#ff4d6d'; this.style.textShadow='0 0 10px #ff4d6d';"
+       onmouseout="this.style.color='#fff'; this.style.textShadow='none';">Videos</a>
+    <a href="#contact" style="
+      color: #fff;
+      margin: 0 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: all 0.3s;
+    " onmouseover="this.style.color='#ffb86c'; this.style.textShadow='0 0 10px #ffb86c';"
+       onmouseout="this.style.color='#fff'; this.style.textShadow='none';">Contact</a>
+  </nav>
+
+  <!-- Optional animated glow circles -->
+  <div style="
+    position: absolute;
+    top: -50px; left: -50px;
+    width: 150px; height: 150px;
+    background: rgba(255,77,109,0.3);
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: float1 6s ease-in-out infinite alternate;
+  "></div>
+  <div style="
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 180px; height: 180px;
+    background: rgba(255,184,108,0.3);
+    border-radius: 50%;
+    filter: blur(100px);
+    animation: float2 8s ease-in-out infinite alternate;
+  "></div>
+</header>
+
+<style>
+@keyframes float1 {
+  0% { transform: translateY(0) translateX(0); }
+  100% { transform: translateY(30px) translateX(20px); }
+}
+@keyframes float2 {
+  0% { transform: translateY(0) translateX(0); }
+  100% { transform: translateY(-30px) translateX(-20px); }
+}
+</style>
+
+<section id="videos">
+  <h2>My Work</h2>
+  <div class="videos">
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/3KfQTiv8ruY" frameborder="0" allowfullscreen></iframe>
+      <h3>Mythvalle SMP 1</h3>
+    </div>
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/kCUsFhuTdF0" frameborder="0" allowfullscreen></iframe>
+      <h3>RageMC 1</h3>
+    </div>
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/" frameborder="0" allowfullscreen></iframe>
+      <h3>Soon To Come..</h3>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Get in Touch</h2>
+  <p>Looking for high-quality editing for your YouTube videos? Let's collaborate and make your content shine!</p>
+<a href="https://discord.com/users/947194368136212581" target="_blank">Contact Me</a>
+</section>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('fade-in');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.video-card').forEach(card => {
+    observer.observe(card);
+  });
+</script>
+
+</body>
+</html>
